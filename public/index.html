@@ -7,14 +7,29 @@
     <style>
       body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
       li { border: 1px solid #ddd; border-radius: 8px; list-style: none; margin: 8px 0; padding: 12px; }
+      li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
       ul { padding: 0; }
       input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      button { font: inherit; padding: 8px 12px; border: 1px solid #888; border-radius: 6px; background: #fff; cursor: pointer; }
+      button:hover:not(:disabled) { background: #f2f2f2; }
+      button:disabled { color: #666; background: #f2f2f2; border-color: #ddd; cursor: default; }
+      /* Save and Saved take the same width, so pressing Save does not move the job's text. */
+      #jobs button { min-width: 4.5em; }
+      /* Taps go through the message to the page under it. */
+      #message { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 608px; margin: 0 auto; padding: 12px 16px; border-radius: 8px; background: #222; color: #fff; pointer-events: none; }
+      #message:empty { padding: 0; }
     </style>
   </head>
   <body>
     <h1>Jobs</h1>
     <input id="search" placeholder="Search by title, company or place" />
     <ul id="jobs"></ul>
+
+    <h2>Saved jobs</h2>
+    <p id="saved-empty" hidden>Nothing saved yet. Press Save on a job to keep it here.</p>
+    <ul id="saved"></ul>
+
+    <p id="message" role="status"></p>
     <script type="module" src="/app.js"></script>
   </body>
 </html>
