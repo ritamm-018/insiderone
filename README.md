@@ -76,4 +76,3 @@ I used Claude Code, an AI coding assistant, for this feature. It wrote the code 
 `lib/saved.js`, `server.js` and `public/`, the tests in `test/saved.test.js` and
 `test/server.test.js`, and a draft of this README section.
 
-**What I checked and changed:** TODO: write this yourself before handing in.
